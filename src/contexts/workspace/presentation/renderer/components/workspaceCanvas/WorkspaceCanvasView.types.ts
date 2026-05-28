@@ -142,6 +142,9 @@ export interface WorkspaceCanvasViewProps {
   openRoleCreator: () => void
   openAgentLauncher: () => void
   openAgentLauncherForProvider: (provider: AgentNodeData['provider']) => void
+  openAgentLauncherForProviderWithSubfolder: (provider: AgentNodeData['provider']) => void
+  agentSubfolderPicker: import('./view/AgentSubfolderPickerDialog').AgentSubfolderPickerState | null
+  agentLaunchSubfolderEnabled: boolean
   projectRoles: ProjectRoleDefinition[]
   runProjectRoleFromContextMenu: (roleId: string) => void
   openRoleEditor: (roleId: string) => void

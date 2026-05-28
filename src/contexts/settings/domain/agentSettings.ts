@@ -360,6 +360,9 @@ export function normalizeAgentSettings(value: unknown): AgentSettings {
   const archiveSpaceDeleteBranchByDefault =
     normalizeBoolean(value.archiveSpaceDeleteBranchByDefault) ??
     DEFAULT_AGENT_SETTINGS.archiveSpaceDeleteBranchByDefault
+  const agentLaunchSubfolderEnabled =
+    normalizeBoolean(value.agentLaunchSubfolderEnabled) ??
+    DEFAULT_AGENT_SETTINGS.agentLaunchSubfolderEnabled
 
   return {
     language,
@@ -421,5 +424,6 @@ export function normalizeAgentSettings(value: unknown): AgentSettings {
     hideWorktreeMismatchDropWarning,
     archiveSpaceDeleteWorktreeByDefault,
     archiveSpaceDeleteBranchByDefault,
+    agentLaunchSubfolderEnabled,
   }
 }

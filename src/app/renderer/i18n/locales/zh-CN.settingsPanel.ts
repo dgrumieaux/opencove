@@ -89,6 +89,9 @@ export const zhCNSettingsPanel = {
     moveDown: '下移',
     fullAccessLabel: '完全访问模式',
     fullAccessHelp: '为 Agent 关闭沙箱和人工审批。',
+    launchSubfolderLabel: '在子目录中启动',
+    launchSubfolderHelp:
+      '在启动 Agent 时显示"在子目录中启动…"选项，可将工作目录限定到项目内某个子目录。',
   },
   agentEnv: {
     title: 'Agent 环境变量',

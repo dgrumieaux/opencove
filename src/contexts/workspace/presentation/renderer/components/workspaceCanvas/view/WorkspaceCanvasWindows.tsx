@@ -1,5 +1,6 @@
 import React from 'react'
 import type { WorkspaceCanvasViewProps } from '../WorkspaceCanvasView.types'
+import { AgentSubfolderPickerDialog } from './AgentSubfolderPickerDialog'
 import { NodeDeleteConfirmationWindow } from '../windows/NodeDeleteConfirmationWindow'
 import { SpaceWorktreeMismatchDropWarningWindow } from '../windows/SpaceWorktreeMismatchDropWarningWindow'
 import { SpaceTargetMountPickerWindow } from '../windows/SpaceTargetMountPickerWindow'
@@ -9,6 +10,7 @@ import { TaskCreatorWindow } from '../windows/TaskCreatorWindow'
 import { TaskEditorWindow } from '../windows/TaskEditorWindow'
 
 export function WorkspaceCanvasWindows({
+  agentSubfolderPicker,
   taskCreator,
   taskTitleProviderLabel,
   taskTitleModelLabel,
@@ -50,6 +52,7 @@ export function WorkspaceCanvasWindows({
   closeNodesById,
 }: Pick<
   WorkspaceCanvasViewProps,
+  | 'agentSubfolderPicker'
   | 'taskCreator'
   | 'taskTitleProviderLabel'
   | 'taskTitleModelLabel'
@@ -92,6 +95,7 @@ export function WorkspaceCanvasWindows({
 >): React.JSX.Element {
   return (
     <>
+      <AgentSubfolderPickerDialog picker={agentSubfolderPicker} />
       <TaskCreatorWindow
         taskCreator={taskCreator}
         taskTitleProviderLabel={taskTitleProviderLabel}

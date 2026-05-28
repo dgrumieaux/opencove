@@ -4,6 +4,7 @@ import {
   Check,
   ChevronRight,
   FileText,
+  FolderTree,
   Globe,
   Group,
   LayoutGrid,
@@ -267,6 +268,8 @@ export function WorkspaceContextAgentProviderSubmenu({
   keepSubmenuOpen,
   scheduleSubmenuClose,
   openAgentLauncherForProvider,
+  openAgentLauncherForProviderWithSubfolder,
+  agentLaunchSubfolderEnabled,
 }: {
   sortedInstalledProviders: AgentProvider[]
   submenuRef: React.RefObject<HTMLDivElement | null>
@@ -274,7 +277,10 @@ export function WorkspaceContextAgentProviderSubmenu({
   keepSubmenuOpen: () => void
   scheduleSubmenuClose: () => void
   openAgentLauncherForProvider: (provider: AgentProvider) => void
+  openAgentLauncherForProviderWithSubfolder: (provider: AgentProvider) => void
+  agentLaunchSubfolderEnabled: boolean
 }): React.JSX.Element {
+  const { t } = useTranslation()
   return (
     <ViewportMenuSurface
       open={true}
@@ -293,17 +299,34 @@ export function WorkspaceContextAgentProviderSubmenu({
       onMouseLeave={scheduleSubmenuClose}
     >
       {sortedInstalledProviders.map(provider => (
-        <button
-          key={provider}
-          type="button"
-          data-testid={`workspace-context-run-agent-${provider}`}
-          onClick={() => {
-            openAgentLauncherForProvider(provider)
-          }}
-        >
-          <Play className="workspace-context-menu__icon" aria-hidden="true" />
-          <span className="workspace-context-menu__label">{AGENT_PROVIDER_LABEL[provider]}</span>
-        </button>
+        <React.Fragment key={provider}>
+          <button
+            type="button"
+            data-testid={`workspace-context-run-agent-${provider}`}
+            onClick={() => {
+              openAgentLauncherForProvider(provider)
+            }}
+          >
+            <Play className="workspace-context-menu__icon" aria-hidden="true" />
+            <span className="workspace-context-menu__label">{AGENT_PROVIDER_LABEL[provider]}</span>
+          </button>
+          {agentLaunchSubfolderEnabled ? (
+            <button
+              type="button"
+              data-testid={`workspace-context-run-agent-${provider}-subfolder`}
+              onClick={() => {
+                openAgentLauncherForProviderWithSubfolder(provider)
+              }}
+            >
+              <FolderTree className="workspace-context-menu__icon" aria-hidden="true" />
+              <span className="workspace-context-menu__label">
+                {t('workspaceContextMenu.runAgentInSubfolder', {
+                  provider: AGENT_PROVIDER_LABEL[provider],
+                })}
+              </span>
+            </button>
+          ) : null}
+        </React.Fragment>
       ))}
     </ViewportMenuSurface>
   )

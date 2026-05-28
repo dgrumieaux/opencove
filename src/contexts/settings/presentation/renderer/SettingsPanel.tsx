@@ -70,6 +70,7 @@ export function SettingsPanel({
     updateLanguage,
     updateUiTheme,
     updateAgentFullAccess,
+    updateAgentLaunchSubfolderEnabled,
     updateDefaultTerminalProfileId,
     updateTaskTitleProvider,
     updateTaskTitleModel,
@@ -325,6 +326,7 @@ export function SettingsPanel({
                 onChangeDefaultProvider={updateDefaultProvider}
                 onChangeAgentProviderOrder={updateAgentProviderOrder}
                 onChangeAgentFullAccess={updateAgentFullAccess}
+                onChangeAgentLaunchSubfolderEnabled={updateAgentLaunchSubfolderEnabled}
                 onToggleCustomModelEnabled={updateProviderCustomModelEnabled}
                 onSelectProviderModel={selectProviderModel}
                 onRemoveCustomModelOption={removeCustomModelOption}

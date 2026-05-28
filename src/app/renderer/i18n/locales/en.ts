@@ -387,6 +387,16 @@ export const en = {
     renaming: 'Renaming...',
     unchanged: 'Branch name is unchanged.',
   },
+  agentSubfolderPicker: {
+    title: 'Pick a subfolder',
+    atRoot: 'Showing the project root. Open a subfolder to scope the agent there.',
+    currentSelection: 'Selected: {{path}}',
+    upOneLevel: 'Up one level',
+    showHidden: 'Show hidden',
+    loading: 'Loading…',
+    empty: 'No subfolders here.',
+    confirm: 'Launch here',
+  },
   taskWindow: {
     newTask: 'New Task',
     editTask: 'Edit Task',

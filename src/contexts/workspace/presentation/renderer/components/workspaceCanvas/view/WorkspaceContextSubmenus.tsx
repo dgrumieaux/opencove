@@ -54,6 +54,8 @@ export function WorkspaceContextSubmenus({
   keepLabelColorSubmenuOpen,
   scheduleSubmenuClose,
   openAgentLauncherForProvider,
+  openAgentLauncherForProviderWithSubfolder,
+  agentLaunchSubfolderEnabled,
   runQuickCommand,
   insertQuickPhrase,
   openQuickMenuSettings,
@@ -90,6 +92,8 @@ export function WorkspaceContextSubmenus({
   keepLabelColorSubmenuOpen: () => void
   scheduleSubmenuClose: () => void
   openAgentLauncherForProvider: (provider: AgentProvider) => void
+  openAgentLauncherForProviderWithSubfolder: (provider: AgentProvider) => void
+  agentLaunchSubfolderEnabled: boolean
   runQuickCommand: (command: QuickCommand) => Promise<void>
   insertQuickPhrase: (phrase: QuickPhrase) => void
   openQuickMenuSettings: () => void
@@ -141,6 +145,8 @@ export function WorkspaceContextSubmenus({
           keepSubmenuOpen={keepAgentProviderSubmenuOpen}
           scheduleSubmenuClose={scheduleSubmenuClose}
           openAgentLauncherForProvider={openAgentLauncherForProvider}
+          openAgentLauncherForProviderWithSubfolder={openAgentLauncherForProviderWithSubfolder}
+          agentLaunchSubfolderEnabled={agentLaunchSubfolderEnabled}
         />
       ) : null}
 

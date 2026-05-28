@@ -40,6 +40,15 @@ export const AGENT_SETTINGS_SEARCH_ENTRY_DEFINITIONS: AgentSettingsSearchEntryDe
     keywords: ['sandbox', 'approval', 'permission', '权限', '沙箱'],
   },
   {
+    id: 'agent.launch-subfolder',
+    pageId: 'agent',
+    pageLabelKey: 'settingsPanel.nav.agent',
+    titleKey: 'settingsPanel.agent.launchSubfolderLabel',
+    descriptionKey: 'settingsPanel.agent.launchSubfolderHelp',
+    anchorId: 'settings-agent-launch-subfolder',
+    keywords: ['subfolder', 'directory', 'cwd', 'scope', '子目录', '目录'],
+  },
+  {
     id: 'agent.models',
     pageId: 'agent',
     pageLabelKey: 'settingsPanel.nav.agent',

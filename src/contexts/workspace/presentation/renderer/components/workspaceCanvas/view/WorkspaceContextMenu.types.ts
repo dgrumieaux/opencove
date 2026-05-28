@@ -32,6 +32,8 @@ export interface WorkspaceContextMenuProps {
   agentProviderOrder: AgentProvider[]
   agentExecutablePathOverrideByProvider: AgentExecutablePathOverrideByProvider<AgentProvider>
   openAgentLauncherForProvider: (provider: AgentProvider) => void
+  openAgentLauncherForProviderWithSubfolder: (provider: AgentProvider) => void
+  agentLaunchSubfolderEnabled: boolean
   projectRoles: ProjectRoleDefinition[]
   runProjectRoleFromContextMenu: (roleId: string) => void
   openRoleEditor: (roleId: string) => void

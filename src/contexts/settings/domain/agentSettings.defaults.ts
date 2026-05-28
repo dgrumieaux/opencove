@@ -78,4 +78,5 @@ export const DEFAULT_AGENT_SETTINGS: AgentSettings = {
   hideWorktreeMismatchDropWarning: false,
   archiveSpaceDeleteWorktreeByDefault: true,
   archiveSpaceDeleteBranchByDefault: false,
+  agentLaunchSubfolderEnabled: false,
 }

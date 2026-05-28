@@ -35,6 +35,18 @@ describe('normalizeAgentSettings', () => {
     ).toBe(true)
   })
 
+  it('keeps the agent launch subfolder option off by default', () => {
+    expect(DEFAULT_AGENT_SETTINGS.agentLaunchSubfolderEnabled).toBe(false)
+    expect(normalizeAgentSettings({}).agentLaunchSubfolderEnabled).toBe(false)
+    expect(
+      normalizeAgentSettings({ agentLaunchSubfolderEnabled: true }).agentLaunchSubfolderEnabled,
+    ).toBe(true)
+    expect(
+      normalizeAgentSettings({ agentLaunchSubfolderEnabled: 'not-a-boolean' })
+        .agentLaunchSubfolderEnabled,
+    ).toBe(false)
+  })
+
   it('defaults and normalizes terminal display reference and compensation toggles', () => {
     expect(DEFAULT_AGENT_SETTINGS.terminalDisplayAutoReferenceEnabled).toBe(true)
     expect(DEFAULT_AGENT_SETTINGS.terminalDisplayCalibrationCompensationEnabled).toBe(true)

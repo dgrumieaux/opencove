@@ -469,3 +469,126 @@
 .workspace-space-branch-rename__actions {
   margin-top: 6px;
 }
+
+.agent-subfolder-picker-backdrop {
+  z-index: 24;
+}
+
+.agent-subfolder-picker.cove-window {
+  width: min(520px, calc(100vw - 48px));
+  display: grid;
+  gap: 12px;
+}
+
+.agent-subfolder-picker__header {
+  display: grid;
+  gap: 6px;
+}
+
+.agent-subfolder-picker__header h3 {
+  margin: 0;
+}
+
+.agent-subfolder-picker__meta {
+  margin: 0;
+  font-size: calc(12px * var(--cove-ui-font-scale));
+  color: rgba(184, 205, 241, 0.9);
+  word-break: break-all;
+}
+
+.agent-subfolder-picker__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agent-subfolder-picker__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid rgba(184, 205, 241, 0.3);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font-size: calc(12px * var(--cove-ui-font-scale));
+}
+
+.agent-subfolder-picker__nav:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.agent-subfolder-picker__nav-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.agent-subfolder-picker__hidden-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(12px * var(--cove-ui-font-scale));
+  color: rgba(227, 236, 255, 0.85);
+  user-select: none;
+}
+
+.agent-subfolder-picker__list {
+  max-height: 320px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(184, 205, 241, 0.15);
+  border-radius: 8px;
+  background: rgba(8, 17, 38, 0.4);
+}
+
+.agent-subfolder-picker__empty {
+  padding: 16px;
+  text-align: center;
+  font-size: calc(12px * var(--cove-ui-font-scale));
+  color: rgba(184, 205, 241, 0.7);
+}
+
+.agent-subfolder-picker__entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font-size: calc(13px * var(--cove-ui-font-scale));
+  text-align: left;
+}
+
+.agent-subfolder-picker__entry:hover,
+.agent-subfolder-picker__entry:focus-visible {
+  background: rgba(184, 205, 241, 0.12);
+  outline: none;
+}
+
+.agent-subfolder-picker__entry-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.agent-subfolder-picker__entry-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-subfolder-picker__error {
+  margin: 0;
+}
+
+.agent-subfolder-picker__actions {
+  margin-top: 0;
+}

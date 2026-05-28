@@ -446,6 +446,11 @@ export function WorkspaceCanvasInner({
       openTaskCreator={openTaskCreator}
       openAgentLauncher={agentSupport.openAgentLauncher}
       openAgentLauncherForProvider={agentSupport.openAgentLauncherForProvider}
+      openAgentLauncherForProviderWithSubfolder={
+        agentSupport.openAgentLauncherForProviderWithSubfolder
+      }
+      agentSubfolderPicker={agentSupport.agentSubfolderPicker}
+      agentLaunchSubfolderEnabled={agentSettings.agentLaunchSubfolderEnabled}
       runQuickCommand={runQuickCommand}
       insertQuickPhrase={insertQuickPhrase}
       openQuickMenuSettings={openQuickMenuSettings}

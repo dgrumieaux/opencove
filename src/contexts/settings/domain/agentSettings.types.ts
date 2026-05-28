@@ -88,4 +88,5 @@ export interface AgentSettings {
   hideWorktreeMismatchDropWarning: boolean
   archiveSpaceDeleteWorktreeByDefault: boolean
   archiveSpaceDeleteBranchByDefault: boolean
+  agentLaunchSubfolderEnabled: boolean
 }

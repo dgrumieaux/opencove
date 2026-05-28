@@ -1,5 +1,6 @@
 export const zhCNMessages = {
   agentLaunchFailed: 'Agent 启动失败：{{message}}',
+  agentLaunchSubfolderInvalid: '子目录路径无效，请在项目根目录内选择。',
   agentResumeFailed: 'Agent 继续失败：{{message}}',
   terminalLaunchFailed: '终端启动失败：{{message}}',
   fallbackTerminalFailed: '兜底终端启动也失败了：{{message}}',

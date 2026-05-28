@@ -13,6 +13,8 @@ export function WorkspaceCanvasMenus({
   openRoleCreator,
   openAgentLauncher,
   openAgentLauncherForProvider,
+  openAgentLauncherForProviderWithSubfolder,
+  agentLaunchSubfolderEnabled,
   projectRoles,
   runProjectRoleFromContextMenu,
   openRoleEditor,
@@ -59,6 +61,8 @@ export function WorkspaceCanvasMenus({
   | 'openRoleCreator'
   | 'openAgentLauncher'
   | 'openAgentLauncherForProvider'
+  | 'openAgentLauncherForProviderWithSubfolder'
+  | 'agentLaunchSubfolderEnabled'
   | 'projectRoles'
   | 'runProjectRoleFromContextMenu'
   | 'openRoleEditor'
@@ -111,6 +115,8 @@ export function WorkspaceCanvasMenus({
         agentProviderOrder={agentSettings.agentProviderOrder}
         agentExecutablePathOverrideByProvider={agentSettings.agentExecutablePathOverrideByProvider}
         openAgentLauncherForProvider={openAgentLauncherForProvider}
+        openAgentLauncherForProviderWithSubfolder={openAgentLauncherForProviderWithSubfolder}
+        agentLaunchSubfolderEnabled={agentLaunchSubfolderEnabled}
         projectRoles={projectRoles}
         runProjectRoleFromContextMenu={runProjectRoleFromContextMenu}
         openRoleEditor={openRoleEditor}

@@ -21,6 +21,7 @@ export function AgentSettingsPage({
   onChangeDefaultProvider,
   onChangeAgentProviderOrder,
   onChangeAgentFullAccess,
+  onChangeAgentLaunchSubfolderEnabled,
   onToggleCustomModelEnabled,
   onSelectProviderModel,
   onRemoveCustomModelOption,
@@ -34,6 +35,7 @@ export function AgentSettingsPage({
   onChangeDefaultProvider: (provider: AgentProvider) => void
   onChangeAgentProviderOrder: (providers: AgentProvider[]) => void
   onChangeAgentFullAccess: (enabled: boolean) => void
+  onChangeAgentLaunchSubfolderEnabled: (enabled: boolean) => void
   onToggleCustomModelEnabled: (provider: AgentProvider, enabled: boolean) => void
   onSelectProviderModel: (provider: AgentProvider, model: string) => void
   onRemoveCustomModelOption: (provider: AgentProvider, model: string) => void
@@ -120,6 +122,7 @@ export function AgentSettingsPage({
         defaultProvider={settings.defaultProvider}
         agentProviderOrder={settings.agentProviderOrder}
         agentFullAccess={settings.agentFullAccess}
+        agentLaunchSubfolderEnabled={settings.agentLaunchSubfolderEnabled}
         availabilityByProvider={availabilityByProvider}
         installingProvider={installingProvider}
         installErrorByProvider={installErrorByProvider}
@@ -130,6 +133,7 @@ export function AgentSettingsPage({
         onChangeDefaultProvider={onChangeDefaultProvider}
         onChangeAgentProviderOrder={onChangeAgentProviderOrder}
         onChangeAgentFullAccess={onChangeAgentFullAccess}
+        onChangeAgentLaunchSubfolderEnabled={onChangeAgentLaunchSubfolderEnabled}
         onToggleCustomModelEnabled={onToggleCustomModelEnabled}
         onSelectProviderModel={onSelectProviderModel}
         onRemoveCustomModelOption={onRemoveCustomModelOption}

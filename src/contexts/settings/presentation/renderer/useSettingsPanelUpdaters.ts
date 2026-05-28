@@ -40,6 +40,8 @@ export function createSettingsPanelUpdaters({
     updateLanguage: (language: UiLanguage): void => updateSetting('language', language),
     updateUiTheme: (uiTheme: UiTheme): void => updateSetting('uiTheme', uiTheme),
     updateAgentFullAccess: (enabled: boolean): void => updateSetting('agentFullAccess', enabled),
+    updateAgentLaunchSubfolderEnabled: (enabled: boolean): void =>
+      updateSetting('agentLaunchSubfolderEnabled', enabled),
     updateDefaultTerminalProfileId: (profileId: string | null): void =>
       updateSetting('defaultTerminalProfileId', profileId),
     updateTaskTitleProvider: (provider: TaskTitleProvider): void =>

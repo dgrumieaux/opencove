@@ -30,6 +30,8 @@ export function WorkspaceContextMenu({
   agentProviderOrder,
   agentExecutablePathOverrideByProvider,
   openAgentLauncherForProvider,
+  openAgentLauncherForProviderWithSubfolder,
+  agentLaunchSubfolderEnabled,
   projectRoles,
   runProjectRoleFromContextMenu,
   openRoleEditor,
@@ -448,6 +450,8 @@ export function WorkspaceContextMenu({
         keepLabelColorSubmenuOpen={keepLabelColorSubmenuOpen}
         scheduleSubmenuClose={scheduleSubmenuClose}
         openAgentLauncherForProvider={openAgentLauncherForProvider}
+        openAgentLauncherForProviderWithSubfolder={openAgentLauncherForProviderWithSubfolder}
+        agentLaunchSubfolderEnabled={agentLaunchSubfolderEnabled}
         runQuickCommand={runQuickCommand}
         insertQuickPhrase={insertQuickPhrase}
         openQuickMenuSettings={openQuickMenuSettings}

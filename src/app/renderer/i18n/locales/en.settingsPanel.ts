@@ -91,6 +91,9 @@ export const enSettingsPanel = {
     moveDown: 'Move down',
     fullAccessLabel: 'Full Access Mode',
     fullAccessHelp: 'Disable sandbox and manual approvals for agents.',
+    launchSubfolderLabel: 'Launch in subfolder',
+    launchSubfolderHelp:
+      "Show a 'Launch in subfolder…' option when starting an agent, letting you scope it to a directory inside the project.",
   },
   agentEnv: {
     title: 'Agent Environment Variables',

@@ -383,6 +383,16 @@ export const zhCN = {
     renaming: '重命名中...',
     unchanged: '分支名没有变化。',
   },
+  agentSubfolderPicker: {
+    title: '选择子目录',
+    atRoot: '当前显示项目根目录。打开一个子目录可将 Agent 限定在该目录。',
+    currentSelection: '已选择：{{path}}',
+    upOneLevel: '返回上一级',
+    showHidden: '显示隐藏项',
+    loading: '加载中…',
+    empty: '此目录下没有可用的子目录。',
+    confirm: '在此处启动',
+  },
   taskWindow: {
     newTask: '新建任务',
     editTask: '编辑任务',

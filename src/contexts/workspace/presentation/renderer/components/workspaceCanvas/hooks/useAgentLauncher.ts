@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import type { Node } from '@xyflow/react'
 import { useTranslation } from '@app/renderer/i18n'
 import {
@@ -11,11 +11,13 @@ import type { AgentNodeData, Point, TerminalNodeData, WorkspaceSpaceState } from
 import { clearResumeSessionBinding } from '../../../utils/agentResumeBinding'
 import { resolveNodePlacementAnchorFromViewportCenter, toErrorMessage } from '../helpers'
 import type { ContextMenuState, CreateNodeInput, ShowWorkspaceCanvasMessage } from '../types'
+import type { AgentSubfolderPickerState } from '../view/AgentSubfolderPickerDialog'
 import {
   assignNodeToSpaceAndExpand,
   findContainingSpaceByAnchor,
 } from './useInteractions.spaceAssignment'
 import { resolveDefaultAgentLaunchGeometry } from './agentLaunchGeometry'
+import { joinMountSubfolder, normalizeRelativeSubfolder } from './agentLaunchSubfolder'
 import {
   buildMergedAgentLaunchEnv,
   launchWorkspaceAgentSession,
@@ -66,8 +68,157 @@ export function useWorkspaceCanvasAgentLauncher({
 }: UseAgentLauncherParams): {
   openAgentLauncher: () => void
   openAgentLauncherForProvider: (provider: AgentNodeData['provider']) => void
+  openAgentLauncherForProviderWithSubfolder: (provider: AgentNodeData['provider']) => void
+  agentSubfolderPicker: AgentSubfolderPickerState | null
 } {
   const { t } = useTranslation()
+  const [agentSubfolderPicker, setAgentSubfolderPicker] =
+    useState<AgentSubfolderPickerState | null>(null)
+
+  const launchAgentForProvider = useCallback(
+    async (
+      provider: AgentNodeData['provider'],
+      cursorAnchor: Point,
+      anchorSpace: WorkspaceSpaceState | null,
+      relativeSubfolder: string,
+    ): Promise<void> => {
+      try {
+        const launchGeometry = resolveDefaultAgentLaunchGeometry({
+          bucket: standardWindowSizeBucket,
+          provider,
+          terminalFontSize: agentSettings.terminalFontSize,
+        })
+        const anchor = resolveNodePlacementAnchorFromViewportCenter(
+          cursorAnchor,
+          launchGeometry.frameSize,
+        )
+        const model = resolveAgentModel(agentSettings, provider)
+        const executablePathOverride = resolveAgentExecutableOverride(agentSettings, provider)
+        const mergedEnv = buildMergedAgentLaunchEnv(agentSettings, provider, environmentVariables)
+        let initialBinding: Awaited<ReturnType<typeof resolveWorkspaceAgentLaunchBinding>>
+        try {
+          initialBinding = await resolveWorkspaceAgentLaunchBinding({
+            workspaceId,
+            workspacePath,
+            currentMountId: anchorSpace?.targetMountId ?? null,
+            executionDirectory: resolveSpaceWorkingDirectory(anchorSpace, workspacePath),
+            targetSpace: anchorSpace,
+            spacesRef,
+            onSpacesChange,
+            onRequestPersistFlush,
+            mountQueryFailurePolicy: anchorSpace ? 'ignore' : 'throw',
+          })
+        } catch (error) {
+          onShowMessage?.(
+            t('messages.mountListFailed', { message: toErrorMessage(error) }),
+            'error',
+          )
+          return
+        }
+
+        const launchExecutionDirectory =
+          relativeSubfolder.length > 0
+            ? joinMountSubfolder(initialBinding.executionDirectory, relativeSubfolder)
+            : initialBinding.executionDirectory
+
+        const launched = await launchWorkspaceAgentSession({
+          mountId: initialBinding.mountId,
+          executionDirectory: launchExecutionDirectory,
+          prompt: '',
+          provider,
+          mode: 'new',
+          model,
+          executablePathOverride,
+          mergedEnv,
+          agentSettings,
+          launchGeometry,
+          retryResolveMountBinding: async failedMountId => {
+            const nextBinding = await resolveWorkspaceAgentLaunchBinding({
+              workspaceId,
+              workspacePath,
+              currentMountId: null,
+              executionDirectory: launchExecutionDirectory,
+              targetSpace: anchorSpace,
+              spacesRef,
+              onSpacesChange,
+              onRequestPersistFlush,
+              mountQueryFailurePolicy: anchorSpace ? 'ignore' : 'throw',
+            })
+            return nextBinding.mountId && nextBinding.mountId !== failedMountId ? nextBinding : null
+          },
+        })
+
+        const modelLabel = launched.effectiveModel ?? model
+
+        const created = await createNodeForSession({
+          sessionId: launched.sessionId,
+          profileId: launched.profileId,
+          runtimeKind: launched.runtimeKind as CreateNodeInput['runtimeKind'],
+          terminalGeometry: launchGeometry.terminalGeometry,
+          title: buildAgentNodeTitle(provider, modelLabel),
+          anchor,
+          kind: 'agent',
+          placement: {
+            targetSpaceRect: anchorSpace?.rect ?? null,
+          },
+          agent: {
+            provider,
+            prompt: '',
+            model,
+            effectiveModel: launched.effectiveModel,
+            launchMode: 'new',
+            ...clearResumeSessionBinding(),
+            executionDirectory: launched.executionDirectory,
+            expectedDirectory: launched.executionDirectory,
+            directoryMode: relativeSubfolder.length > 0 ? 'custom' : 'workspace',
+            customDirectory: relativeSubfolder.length > 0 ? relativeSubfolder : null,
+            shouldCreateDirectory: false,
+            taskId: null,
+          },
+        })
+
+        if (!created) {
+          return
+        }
+
+        if (!anchorSpace) {
+          return
+        }
+
+        assignNodeToSpaceAndExpand({
+          createdNodeId: created.id,
+          targetSpaceId: anchorSpace.id,
+          spacesRef,
+          nodesRef,
+          setNodes,
+          onSpacesChange,
+        })
+
+        onRequestPersistFlush?.()
+      } catch (error) {
+        onShowMessage?.(
+          t('messages.agentLaunchFailed', { message: toErrorMessage(error) }),
+          'error',
+        )
+      }
+    },
+    [
+      agentSettings,
+      buildAgentNodeTitle,
+      createNodeForSession,
+      environmentVariables,
+      nodesRef,
+      onRequestPersistFlush,
+      onShowMessage,
+      onSpacesChange,
+      setNodes,
+      spacesRef,
+      standardWindowSizeBucket,
+      t,
+      workspaceId,
+      workspacePath,
+    ],
+  )
 
   const openAgentLauncherForProvider = useCallback(
     (provider: AgentNodeData['provider']) => {
@@ -75,145 +226,79 @@ export function useWorkspaceCanvasAgentLauncher({
         return
       }
 
+      const cursorAnchor: Point = {
+        x: contextMenu.flowX,
+        y: contextMenu.flowY,
+      }
+      const anchorSpace = findContainingSpaceByAnchor(spacesRef.current, cursorAnchor)
+      setContextMenu(null)
+
+      void launchAgentForProvider(provider, cursorAnchor, anchorSpace, '')
+    },
+    [contextMenu, launchAgentForProvider, setContextMenu, spacesRef],
+  )
+
+  const openAgentLauncherForProviderWithSubfolder = useCallback(
+    (provider: AgentNodeData['provider']) => {
+      if (!contextMenu || contextMenu.kind !== 'pane') {
+        return
+      }
+
+      const cursorAnchor: Point = {
+        x: contextMenu.flowX,
+        y: contextMenu.flowY,
+      }
+      const anchorSpace = findContainingSpaceByAnchor(spacesRef.current, cursorAnchor)
       setContextMenu(null)
 
       void (async () => {
+        let binding: Awaited<ReturnType<typeof resolveWorkspaceAgentLaunchBinding>>
         try {
-          const cursorAnchor: Point = {
-            x: contextMenu.flowX,
-            y: contextMenu.flowY,
-          }
-          const launchGeometry = resolveDefaultAgentLaunchGeometry({
-            bucket: standardWindowSizeBucket,
-            provider,
-            terminalFontSize: agentSettings.terminalFontSize,
-          })
-          const anchor = resolveNodePlacementAnchorFromViewportCenter(
-            cursorAnchor,
-            launchGeometry.frameSize,
-          )
-          const model = resolveAgentModel(agentSettings, provider)
-          const executablePathOverride = resolveAgentExecutableOverride(agentSettings, provider)
-          const anchorSpace = findContainingSpaceByAnchor(spacesRef.current, cursorAnchor)
-          const mergedEnv = buildMergedAgentLaunchEnv(agentSettings, provider, environmentVariables)
-          let initialBinding: Awaited<ReturnType<typeof resolveWorkspaceAgentLaunchBinding>>
-          try {
-            initialBinding = await resolveWorkspaceAgentLaunchBinding({
-              workspaceId,
-              workspacePath,
-              currentMountId: anchorSpace?.targetMountId ?? null,
-              executionDirectory: resolveSpaceWorkingDirectory(anchorSpace, workspacePath),
-              targetSpace: anchorSpace,
-              spacesRef,
-              onSpacesChange,
-              onRequestPersistFlush,
-              mountQueryFailurePolicy: anchorSpace ? 'ignore' : 'throw',
-            })
-          } catch (error) {
-            onShowMessage?.(
-              t('messages.mountListFailed', { message: toErrorMessage(error) }),
-              'error',
-            )
-            return
-          }
-          const launched = await launchWorkspaceAgentSession({
-            mountId: initialBinding.mountId,
-            executionDirectory: initialBinding.executionDirectory,
-            prompt: '',
-            provider,
-            mode: 'new',
-            model,
-            executablePathOverride,
-            mergedEnv,
-            agentSettings,
-            launchGeometry,
-            retryResolveMountBinding: async failedMountId => {
-              const nextBinding = await resolveWorkspaceAgentLaunchBinding({
-                workspaceId,
-                workspacePath,
-                currentMountId: null,
-                executionDirectory: initialBinding.executionDirectory,
-                targetSpace: anchorSpace,
-                spacesRef,
-                onSpacesChange,
-                onRequestPersistFlush,
-                mountQueryFailurePolicy: anchorSpace ? 'ignore' : 'throw',
-              })
-              return nextBinding.mountId && nextBinding.mountId !== failedMountId
-                ? nextBinding
-                : null
-            },
-          })
-
-          const modelLabel = launched.effectiveModel ?? model
-
-          const created = await createNodeForSession({
-            sessionId: launched.sessionId,
-            profileId: launched.profileId,
-            runtimeKind: launched.runtimeKind as CreateNodeInput['runtimeKind'],
-            terminalGeometry: launchGeometry.terminalGeometry,
-            title: buildAgentNodeTitle(provider, modelLabel),
-            anchor,
-            kind: 'agent',
-            placement: {
-              targetSpaceRect: anchorSpace?.rect ?? null,
-            },
-            agent: {
-              provider,
-              prompt: '',
-              model,
-              effectiveModel: launched.effectiveModel,
-              launchMode: 'new',
-              ...clearResumeSessionBinding(),
-              executionDirectory: launched.executionDirectory,
-              expectedDirectory: launched.executionDirectory,
-              directoryMode: 'workspace',
-              customDirectory: null,
-              shouldCreateDirectory: false,
-              taskId: null,
-            },
-          })
-
-          if (!created) {
-            return
-          }
-
-          if (!anchorSpace) {
-            return
-          }
-
-          assignNodeToSpaceAndExpand({
-            createdNodeId: created.id,
-            targetSpaceId: anchorSpace.id,
+          binding = await resolveWorkspaceAgentLaunchBinding({
+            workspaceId,
+            workspacePath,
+            currentMountId: anchorSpace?.targetMountId ?? null,
+            executionDirectory: resolveSpaceWorkingDirectory(anchorSpace, workspacePath),
+            targetSpace: anchorSpace,
             spacesRef,
-            nodesRef,
-            setNodes,
             onSpacesChange,
+            onRequestPersistFlush,
+            mountQueryFailurePolicy: anchorSpace ? 'ignore' : 'throw',
           })
-
-          onRequestPersistFlush?.()
         } catch (error) {
           onShowMessage?.(
-            t('messages.agentLaunchFailed', { message: toErrorMessage(error) }),
+            t('messages.mountListFailed', { message: toErrorMessage(error) }),
             'error',
           )
+          return
         }
+
+        setAgentSubfolderPicker({
+          mountId: binding.mountId,
+          mountRoot: binding.executionDirectory,
+          onSelect: (rawSubfolder: string) => {
+            const normalized = normalizeRelativeSubfolder(rawSubfolder)
+            setAgentSubfolderPicker(null)
+            if (normalized === null) {
+              onShowMessage?.(t('messages.agentLaunchSubfolderInvalid'), 'error')
+              return
+            }
+            void launchAgentForProvider(provider, cursorAnchor, anchorSpace, normalized)
+          },
+          onCancel: () => {
+            setAgentSubfolderPicker(null)
+          },
+        })
       })()
     },
     [
-      agentSettings,
-      buildAgentNodeTitle,
       contextMenu,
-      createNodeForSession,
-      environmentVariables,
-      nodesRef,
+      launchAgentForProvider,
       onRequestPersistFlush,
       onShowMessage,
       onSpacesChange,
       setContextMenu,
-      setNodes,
       spacesRef,
-      standardWindowSizeBucket,
       t,
       workspaceId,
       workspacePath,
@@ -227,5 +312,7 @@ export function useWorkspaceCanvasAgentLauncher({
   return {
     openAgentLauncher,
     openAgentLauncherForProvider,
+    openAgentLauncherForProviderWithSubfolder,
+    agentSubfolderPicker,
   }
 }

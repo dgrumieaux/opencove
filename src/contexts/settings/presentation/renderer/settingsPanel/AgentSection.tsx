@@ -23,6 +23,7 @@ export function AgentSection(props: {
   defaultProvider: AgentProvider
   agentProviderOrder: AgentProvider[]
   agentFullAccess: boolean
+  agentLaunchSubfolderEnabled: boolean
   availabilityByProvider: Record<string, AgentProviderAvailability>
   installingProvider: AgentProvider | null
   installErrorByProvider: Record<string, string>
@@ -33,6 +34,7 @@ export function AgentSection(props: {
   onChangeDefaultProvider: (provider: AgentProvider) => void
   onChangeAgentProviderOrder: (providers: AgentProvider[]) => void
   onChangeAgentFullAccess: (enabled: boolean) => void
+  onChangeAgentLaunchSubfolderEnabled: (enabled: boolean) => void
   onToggleCustomModelEnabled: (provider: AgentProvider, enabled: boolean) => void
   onSelectProviderModel: (provider: AgentProvider, model: string) => void
   onRemoveCustomModelOption: (provider: AgentProvider, model: string) => void
@@ -47,6 +49,7 @@ export function AgentSection(props: {
     defaultProvider,
     agentProviderOrder,
     agentFullAccess,
+    agentLaunchSubfolderEnabled,
     availabilityByProvider,
     installingProvider,
     installErrorByProvider,
@@ -57,6 +60,7 @@ export function AgentSection(props: {
     onChangeDefaultProvider,
     onChangeAgentProviderOrder,
     onChangeAgentFullAccess,
+    onChangeAgentLaunchSubfolderEnabled,
     onToggleCustomModelEnabled,
     onSelectProviderModel,
     onRemoveCustomModelOption,
@@ -249,6 +253,24 @@ export function AgentSection(props: {
               data-testid="settings-agent-full-access"
               checked={agentFullAccess}
               onChange={event => onChangeAgentFullAccess(event.target.checked)}
+            />
+            <span className="cove-toggle__slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div className="settings-panel__row" id="settings-agent-launch-subfolder">
+        <div className="settings-panel__row-label">
+          <strong>{t('settingsPanel.agent.launchSubfolderLabel')}</strong>
+          <span>{t('settingsPanel.agent.launchSubfolderHelp')}</span>
+        </div>
+        <div className="settings-panel__control">
+          <label className="cove-toggle">
+            <input
+              type="checkbox"
+              data-testid="settings-agent-launch-subfolder"
+              checked={agentLaunchSubfolderEnabled}
+              onChange={event => onChangeAgentLaunchSubfolderEnabled(event.target.checked)}
             />
             <span className="cove-toggle__slider"></span>
           </label>

@@ -1,5 +1,7 @@
 export const enMessages = {
   agentLaunchFailed: 'Agent launch failed: {{message}}',
+  agentLaunchSubfolderInvalid:
+    'That subfolder path is invalid. Pick a folder inside the project root.',
   agentResumeFailed: 'Agent resume failed: {{message}}',
   terminalLaunchFailed: 'Terminal launch failed: {{message}}',
   fallbackTerminalFailed: 'Fallback terminal launch also failed: {{message}}',

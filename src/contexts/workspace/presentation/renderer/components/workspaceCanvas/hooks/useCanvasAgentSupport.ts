@@ -52,7 +52,10 @@ export function useWorkspaceCanvasAgentSupport({
 }): ReturnType<typeof useWorkspaceCanvasAgentNodeLifecycle> &
   Pick<
     ReturnType<typeof useWorkspaceCanvasAgentLauncher>,
-    'openAgentLauncher' | 'openAgentLauncherForProvider'
+    | 'openAgentLauncher'
+    | 'openAgentLauncherForProvider'
+    | 'openAgentLauncherForProviderWithSubfolder'
+    | 'agentSubfolderPicker'
   > {
   const {
     buildAgentNodeTitle,
@@ -80,7 +83,12 @@ export function useWorkspaceCanvasAgentSupport({
     onRequestPersistFlush,
   })
 
-  const { openAgentLauncher, openAgentLauncherForProvider } = useWorkspaceCanvasAgentLauncher({
+  const {
+    openAgentLauncher,
+    openAgentLauncherForProvider,
+    openAgentLauncherForProviderWithSubfolder,
+    agentSubfolderPicker,
+  } = useWorkspaceCanvasAgentLauncher({
     agentSettings,
     workspaceId,
     workspacePath,
@@ -107,5 +115,7 @@ export function useWorkspaceCanvasAgentSupport({
     stopAgentNode,
     openAgentLauncher,
     openAgentLauncherForProvider,
+    openAgentLauncherForProviderWithSubfolder,
+    agentSubfolderPicker,
   }
 }

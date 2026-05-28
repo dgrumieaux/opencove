@@ -113,6 +113,9 @@ export function WorkspaceCanvasView({
   openRoleCreator,
   openAgentLauncher,
   openAgentLauncherForProvider,
+  openAgentLauncherForProviderWithSubfolder,
+  agentSubfolderPicker,
+  agentLaunchSubfolderEnabled,
   projectRoles,
   runProjectRoleFromContextMenu,
   openRoleEditor,
@@ -410,6 +413,8 @@ export function WorkspaceCanvasView({
         openRoleCreator={openRoleCreator}
         openAgentLauncher={openAgentLauncher}
         openAgentLauncherForProvider={openAgentLauncherForProvider}
+        openAgentLauncherForProviderWithSubfolder={openAgentLauncherForProviderWithSubfolder}
+        agentLaunchSubfolderEnabled={agentLaunchSubfolderEnabled}
         projectRoles={projectRoles}
         runProjectRoleFromContextMenu={runProjectRoleFromContextMenu}
         openRoleEditor={openRoleEditor}
@@ -447,6 +452,7 @@ export function WorkspaceCanvasView({
         agentSettings={agentSettings}
       />
       <WorkspaceCanvasWindows
+        agentSubfolderPicker={agentSubfolderPicker}
         taskCreator={taskCreator}
         taskTitleProviderLabel={taskTitleProviderLabel}
         taskTitleModelLabel={taskTitleModelLabel}

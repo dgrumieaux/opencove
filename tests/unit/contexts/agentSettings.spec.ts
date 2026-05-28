@@ -130,6 +130,21 @@ describe('normalizeAgentSettings', () => {
     ).toBe(false)
   })
 
+  it('defaults and normalizes the standby header pulse toggle', () => {
+    expect(DEFAULT_AGENT_SETTINGS.standbyHeaderPulseEnabled).toBe(false)
+    expect(normalizeAgentSettings({}).standbyHeaderPulseEnabled).toBe(false)
+    expect(
+      normalizeAgentSettings({ standbyHeaderPulseEnabled: true }).standbyHeaderPulseEnabled,
+    ).toBe(true)
+    expect(
+      normalizeAgentSettings({ standbyHeaderPulseEnabled: false }).standbyHeaderPulseEnabled,
+    ).toBe(false)
+    expect(
+      normalizeAgentSettings({ standbyHeaderPulseEnabled: 'yes' as unknown as boolean })
+        .standbyHeaderPulseEnabled,
+    ).toBe(false)
+  })
+
   it('defaults and normalizes archive Space destructive action toggles', () => {
     expect(DEFAULT_AGENT_SETTINGS.archiveSpaceDeleteWorktreeByDefault).toBe(true)
     expect(DEFAULT_AGENT_SETTINGS.archiveSpaceDeleteBranchByDefault).toBe(false)

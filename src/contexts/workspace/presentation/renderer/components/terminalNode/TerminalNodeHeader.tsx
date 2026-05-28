@@ -96,6 +96,7 @@ export function TerminalNodeHeader({
     <div
       className="terminal-node__header"
       data-node-drag-handle="true"
+      data-agent-status={isAgentNode ? (status ?? '') : undefined}
       onPointerDownCapture={onHeaderPointerDownCapture}
     >
       {labelColor ? (

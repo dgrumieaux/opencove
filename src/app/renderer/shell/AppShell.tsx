@@ -20,6 +20,7 @@ import { WorkspaceSearchOverlay } from './components/WorkspaceSearchOverlay'
 import { useHydrateAppState } from './hooks/useHydrateAppState'
 import { useApplyUiFontScale } from './hooks/useApplyUiFontScale'
 import { useApplyUiTheme } from './hooks/useApplyUiTheme'
+import { useApplyStandbyHeaderPulse } from './hooks/useApplyStandbyHeaderPulse'
 import { useApplyUiLanguage } from './hooks/useApplyUiLanguage'
 import { useAppQuitPersistenceFlush } from './hooks/useAppQuitPersistenceFlush'
 import { usePersistedAppState } from './hooks/usePersistedAppState'
@@ -100,6 +101,9 @@ export default function App(): React.JSX.Element {
   useApplyUiFontScale(agentSettings.uiFontSize)
   useApplyUiTheme(agentSettings.uiTheme)
   useApplyUiLanguage(agentSettings.language)
+  useApplyStandbyHeaderPulse(
+    agentSettings.standbyBannerEnabled && agentSettings.standbyHeaderPulseEnabled,
+  )
 
   const producePersistedState = useCallback(() => {
     const state = useAppStore.getState()

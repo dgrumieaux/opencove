@@ -160,6 +160,7 @@ export const enSettingsPanel = {
       showSpace: 'Show space',
       showBranch: 'Show branch',
       showPullRequest: 'Show PR',
+      pulseHeader: 'Pulse agent header',
     },
   },
   canvas: {

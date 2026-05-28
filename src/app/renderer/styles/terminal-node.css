@@ -33,6 +33,27 @@
 .terminal-node__header:active {
   cursor: grabbing;
 }
+
+html[data-cove-standby-pulse='on']
+  .terminal-node__header[data-agent-status='standby'] {
+  animation: terminal-node-standby-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes terminal-node-standby-pulse {
+  from {
+    background-color: var(--cove-terminal-node-header-surface);
+  }
+  to {
+    background-color: var(--cove-standby-pulse-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-cove-standby-pulse='on']
+    .terminal-node__header[data-agent-status='standby'] {
+    animation: none;
+  }
+}
 .terminal-node__title {
   flex: 1;
   min-width: 0;

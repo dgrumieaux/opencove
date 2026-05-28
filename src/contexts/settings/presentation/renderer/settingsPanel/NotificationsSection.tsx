@@ -8,6 +8,7 @@ export function NotificationsSection(props: {
   standbyBannerShowSpace: boolean
   standbyBannerShowBranch: boolean
   standbyBannerShowPullRequest: boolean
+  standbyHeaderPulseEnabled: boolean
   githubPullRequestsEnabled: boolean
   onChangeSystemNotificationsEnabled: (enabled: boolean) => void
   onChangeStandbyBannerEnabled: (enabled: boolean) => void
@@ -15,6 +16,7 @@ export function NotificationsSection(props: {
   onChangeStandbyBannerShowSpace: (enabled: boolean) => void
   onChangeStandbyBannerShowBranch: (enabled: boolean) => void
   onChangeStandbyBannerShowPullRequest: (enabled: boolean) => void
+  onChangeStandbyHeaderPulseEnabled: (enabled: boolean) => void
 }): React.JSX.Element {
   const { t } = useTranslation()
   const {
@@ -24,6 +26,7 @@ export function NotificationsSection(props: {
     standbyBannerShowSpace,
     standbyBannerShowBranch,
     standbyBannerShowPullRequest,
+    standbyHeaderPulseEnabled,
     githubPullRequestsEnabled,
     onChangeSystemNotificationsEnabled,
     onChangeStandbyBannerEnabled,
@@ -31,6 +34,7 @@ export function NotificationsSection(props: {
     onChangeStandbyBannerShowSpace,
     onChangeStandbyBannerShowBranch,
     onChangeStandbyBannerShowPullRequest,
+    onChangeStandbyHeaderPulseEnabled,
   } = props
 
   return (
@@ -135,6 +139,21 @@ export function NotificationsSection(props: {
                 checked={standbyBannerShowPullRequest}
                 disabled={!standbyBannerEnabled || !githubPullRequestsEnabled}
                 onChange={event => onChangeStandbyBannerShowPullRequest(event.target.checked)}
+              />
+              <span className="cove-toggle__slider"></span>
+            </label>
+          </div>
+
+          <div className="settings-list-item" data-testid="settings-standby-header-pulse">
+            <div className="settings-list-item__left">
+              {t('settingsPanel.notifications.agentStandbyBanner.pulseHeader')}
+            </div>
+            <label className="cove-toggle">
+              <input
+                type="checkbox"
+                checked={standbyHeaderPulseEnabled}
+                disabled={!standbyBannerEnabled}
+                onChange={event => onChangeStandbyHeaderPulseEnabled(event.target.checked)}
               />
               <span className="cove-toggle__slider"></span>
             </label>

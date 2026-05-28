@@ -167,6 +167,7 @@ export const zhCNSettingsPanel = {
       showSpace: '显示空间',
       showBranch: '显示分支',
       showPullRequest: '显示 PR',
+      pulseHeader: 'Agent 标题栏呼吸提示',
     },
   },
   canvas: {

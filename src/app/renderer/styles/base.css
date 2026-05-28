@@ -69,6 +69,7 @@
 
   --cove-terminal-node-surface: rgba(7, 12, 24, 0.9);
   --cove-terminal-node-header-surface: rgba(18, 28, 50, 0.96);
+  --cove-standby-pulse-surface: rgba(76, 53, 28, 0.92);
   --cove-terminal-background: #0a0f1d;
   --cove-terminal-foreground: #d6e4ff;
   --cove-terminal-selection: rgba(94, 156, 255, 0.35);
@@ -176,6 +177,7 @@
 
   --cove-terminal-node-surface: rgba(255, 255, 255, 0.9);
   --cove-terminal-node-header-surface: rgba(246, 249, 255, 0.96);
+  --cove-standby-pulse-surface: rgba(255, 232, 198, 0.96);
   --cove-terminal-background: #fbfcff;
   --cove-terminal-foreground: rgba(17, 24, 39, 0.92);
   --cove-terminal-selection: rgba(94, 156, 255, 0.24);

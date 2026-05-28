@@ -62,6 +62,7 @@ export interface AgentSettings {
   standbyBannerShowSpace: boolean
   standbyBannerShowBranch: boolean
   standbyBannerShowPullRequest: boolean
+  standbyHeaderPulseEnabled: boolean
   disableAppShortcutsWhenTerminalFocused: boolean
   keybindings: KeybindingOverrides
   canvasInputMode: CanvasInputMode

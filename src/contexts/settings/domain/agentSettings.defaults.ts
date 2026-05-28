@@ -52,6 +52,7 @@ export const DEFAULT_AGENT_SETTINGS: AgentSettings = {
   standbyBannerShowSpace: true,
   standbyBannerShowBranch: true,
   standbyBannerShowPullRequest: true,
+  standbyHeaderPulseEnabled: false,
   disableAppShortcutsWhenTerminalFocused: true,
   keybindings: {},
   canvasInputMode: 'auto',

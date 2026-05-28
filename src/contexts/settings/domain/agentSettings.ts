@@ -262,6 +262,9 @@ export function normalizeAgentSettings(value: unknown): AgentSettings {
   const standbyBannerShowPullRequest =
     normalizeBoolean(value.standbyBannerShowPullRequest) ??
     DEFAULT_AGENT_SETTINGS.standbyBannerShowPullRequest
+  const standbyHeaderPulseEnabled =
+    normalizeBoolean(value.standbyHeaderPulseEnabled) ??
+    DEFAULT_AGENT_SETTINGS.standbyHeaderPulseEnabled
   const disableAppShortcutsWhenTerminalFocused =
     normalizeBoolean(value.disableAppShortcutsWhenTerminalFocused) ??
     DEFAULT_AGENT_SETTINGS.disableAppShortcutsWhenTerminalFocused
@@ -395,6 +398,7 @@ export function normalizeAgentSettings(value: unknown): AgentSettings {
     standbyBannerShowSpace,
     standbyBannerShowBranch,
     standbyBannerShowPullRequest,
+    standbyHeaderPulseEnabled,
     disableAppShortcutsWhenTerminalFocused,
     keybindings,
     canvasInputMode,

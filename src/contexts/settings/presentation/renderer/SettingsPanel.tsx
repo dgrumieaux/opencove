@@ -84,6 +84,7 @@ export function SettingsPanel({
     updateStandbyBannerShowSpace,
     updateStandbyBannerShowBranch,
     updateStandbyBannerShowPullRequest,
+    updateStandbyHeaderPulseEnabled,
     updateCanvasInputMode,
     updateCanvasWheelBehavior,
     updateCanvasWheelZoomModifier,
@@ -342,6 +343,7 @@ export function SettingsPanel({
                 standbyBannerShowSpace={settings.standbyBannerShowSpace}
                 standbyBannerShowBranch={settings.standbyBannerShowBranch}
                 standbyBannerShowPullRequest={settings.standbyBannerShowPullRequest}
+                standbyHeaderPulseEnabled={settings.standbyHeaderPulseEnabled}
                 githubPullRequestsEnabled={settings.githubPullRequestsEnabled}
                 onChangeSystemNotificationsEnabled={updateSystemNotificationsEnabled}
                 onChangeStandbyBannerEnabled={updateStandbyBannerEnabled}
@@ -349,6 +351,7 @@ export function SettingsPanel({
                 onChangeStandbyBannerShowSpace={updateStandbyBannerShowSpace}
                 onChangeStandbyBannerShowBranch={updateStandbyBannerShowBranch}
                 onChangeStandbyBannerShowPullRequest={updateStandbyBannerShowPullRequest}
+                onChangeStandbyHeaderPulseEnabled={updateStandbyHeaderPulseEnabled}
               />
             ) : null}
 

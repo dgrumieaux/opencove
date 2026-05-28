@@ -66,6 +66,8 @@ export function createSettingsPanelUpdaters({
       updateSetting('standbyBannerShowBranch', enabled),
     updateStandbyBannerShowPullRequest: (enabled: boolean): void =>
       updateSetting('standbyBannerShowPullRequest', enabled),
+    updateStandbyHeaderPulseEnabled: (enabled: boolean): void =>
+      updateSetting('standbyHeaderPulseEnabled', enabled),
     updateCanvasInputMode: (mode: CanvasInputMode): void => updateSetting('canvasInputMode', mode),
     updateCanvasWheelBehavior: (behavior: CanvasWheelBehavior): void =>
       updateSetting('canvasWheelBehavior', behavior),
